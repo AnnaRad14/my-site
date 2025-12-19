@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookstore Panel</title>
+    <style>
+        /* СТИЛІ, ЯКІ БУЛИ НАДАНІ РАНІШЕ */
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .container { display: flex; gap: 40px; }
+        .form-box { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 45%; }
+        h2 { border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-top: 0; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #5cb85c; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #4cae4c; }
+        #message { margin-top: 20px; padding: 10px; border-radius: 4px; display: none; }
+        .success { background-color: #dff0d8; color: #3c763d; border: 1px solid #d6e9c6; }
+        .error { background-color: #f2dede; color: #a94442; border: 1px solid #ebccd1; }
+    </style>
+</head>
+<body>
+    <h1>Bookstore Адмін Панель</h1>
+
+    <div id="message"></div>
+
+    <div class="container">
+        <div class="form-box">
+            <h2>Додати Нового Автора</h2>
+            <form id="authorForm">
+                <label for="firstName">Ім'я:</label>
+                <input type="text" id="firstName" required>
+
+                <label for="lastName">Прізвище:</label>
+                <input type="text" id="lastName" required>
+
+                <button type="submit">Створити Автора</button>
+            </form>
+        </div>
+
+        <div class="form-box">
+            <h2>Додати Нову Книгу</h2>
+            <form id="bookForm">
+                <label for="bookTitle">Назва Книги:</label>
+                <input type="text" id="bookTitle" required>
+
+                <label for="bookPrice">Ціна:</label>
+                <input type="number" id="bookPrice" step="0.01" required>
+
+                <label for="bookYear">Рік видання:</label>
+                <input type="number" id="bookYear" required>
+
+                <label for="AuthorId">ID Автора (потрібно створити автора перед цим):</label>
+                <input type="number" id="AuthorId" required>
+
+                <button type="submit">Створити Книгу</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // JAVASCRIPT ЛОГІКА, ЯКА БУЛА НАДАНА РАНІШЕ
+        const messageDiv = document.getElementById('message');
+
+        function displayMessage(text, isSuccess) {
+            messageDiv.textContent = text;
+            messageDiv.className = isSuccess ? 'success' : 'error';
+            messageDiv.style.display = 'block';
+            setTimeout(() => { messageDiv.style.display = 'none'; }, 5000);
+        }
+
+        // Логіка для створення Автора
+        document.getElementById('authorForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+
+            try {
+                const response = await fetch('/api/authors', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ firstName, lastName })
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayMessage(`Автор "${data.author.firstName} ${data.author.lastName}" створений. ID: ${data.author.id}`, true);
+                    this.reset();
+                } else {
+                    displayMessage(data.error || 'Помилка при створенні автора.', false);
+                }
+            } catch (error) {
+                displayMessage('Помилка мережі при створенні автора.', false);
+            }
+        });
+
+        // Логіка для створення Книги
+        document.getElementById('bookForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const title = document.getElementById('bookTitle').value;
+            const price = parseFloat(document.getElementById('bookPrice').value);
+            const publicationYear = parseInt(document.getElementById('bookYear').value);
+            const AuthorId = parseInt(document.getElementById('AuthorId').value);
+
+            try {
+                const response = await fetch('/api/books', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, price, publicationYear, AuthorId })
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayMessage(`Книга "${data.book.title}" успішно створена.`, true);
+                    this.reset();
+                } else {
+                    displayMessage(data.error || 'Помилка при створенні книги. Перевірте ID Автора.', false);
+                }
+            } catch (error) {
+                displayMessage('Помилка мережі при створенні книги.', false);
+            }
+        });
+    </script>
+</body>
+</html>

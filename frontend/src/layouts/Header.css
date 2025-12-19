@@ -1,0 +1,35 @@
+/* frontend/src/layouts/Header.css */
+
+.header-container {
+    background-color: #374151; /* Темно-сірий фон */
+    color: white; /* Білий текст */
+    padding: 1rem; /* Відступи */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* Тінь */
+}
+
+.header-content {
+    max-width: 1280px; /* Обмеження ширини */
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between; /* Розділяє вміст по краях */
+    align-items: center; /* Центрує по вертикалі */
+}
+
+.logo {
+    font-size: 1.5rem; /* Великий шрифт */
+    font-weight: bold; /* Жирний шрифт */
+    margin: 0; /* Прибираємо стандартний margin h1 */
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    margin-left: 10px;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: #9ca3af; /* Сірий колір при наведенні */
+}

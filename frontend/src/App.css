@@ -1,0 +1,680 @@
+.app-dark { background: #000; color: #fff; min-height: 100vh; font-family: 'Inter', sans-serif; }
+
+/* Навігація */
+.navbar-fixed {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Центрування бренду та меню по вертикалі */
+  padding: 0 5%;
+  background: #000;
+  border-bottom: 1px solid #333;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+
+.app-dark {
+  padding-top: 70px; /* Такий самий відступ, як висота навігації, щоб контент не заїжджав під неї */
+  min-height: 100vh;
+  background: #0a0a0a;
+  color: #fff;
+}
+
+
+.brand { color: #D4AF37; text-decoration: none; font-weight: bold; font-size: 25px; }
+.brand span { display: block; font-size: 14px; color: #fff; letter-spacing: 3px; }
+
+
+.navbar-fixed nav {
+  display: flex;
+  align-items: center; /* Це зафіксує ORDERS, щоб він не стрибав */
+  gap: 30px;
+  height: 100%;
+}
+.navbar-fixed nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  transition: 0.3s;
+  display: flex;
+  align-items: center; 
+  height: 70px; /* Вирівнюємо висоту посилання по висоті шапки */
+  line-height: 1; /* Прибираємо стандартні відступи тексту */
+}
+
+.navbar-fixed nav a:hover {
+  color: #D4AF37; /* Золотий при наведенні */
+}
+
+/* ГОЛОВНА - МІНІМАЛІЗМ */
+.hero-minimal {
+  height: 35vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 5%;
+}
+.hero-title-mini {
+  color: #D4AF37;
+  font-size: 3rem; /* ДУЖЕ великий заголовок */
+  margin: 0;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+.hero-subtitle {
+  color: #aaa;
+  font-size: 1.5rem; /* Збільшено підзаголовок */
+  margin-top: 15px;
+  max-width: 800px;
+}
+.search-bar-mini {
+  display: flex;
+  margin-top: 40px;
+  border: 2px solid #D4AF37;
+  width: 500px; /* Ширший пошук */
+  height: 45px; /* Вищий пошук */
+  border-radius: 8px;
+  overflow: hidden;
+}
+.search-bar-mini input { background: transparent; border: none; padding: 8px; color: #fff; flex: 1; outline: none; font-size: 13px; }
+.search-bar-mini button { background: #1a1505; color: #D4AF37; border: none; padding: 0 15px; cursor: pointer; font-size: 12px; }
+
+/* ТРЕНДИ */
+.trending-compact { padding: 20px 10%; text-align: center; }
+.label-gold { color: #D4AF37; font-size: 14px; letter-spacing: 2px; margin-bottom: 20px; }
+
+/* МАГАЗИН: АДМІНКА */
+.admin-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Центруємо весь блок */
+  padding: 45px 10%;
+  background: #050505;
+  border-bottom: 2px solid #D4AF37;
+}
+.admin-label {
+  font-size: 20px; /* Великий напис "АДМІНІСТРУВАННЯ" */
+  color: #D4AF37;
+  margin-bottom: 15px;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+.admin-inline-form {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px; /* Обмежуємо ширину для зручності */
+  justify-content: center;
+}
+.admin-inline-form input, 
+.admin-inline-form select {
+  background: #000;
+  border: 2px solid #222;
+  color: #fff;
+  padding: 12px 16px; /* Великі поля */
+  font-size: 12px;
+  border-radius: 4px;
+  flex: 1;
+}
+.admin-save-btn { background: #D4AF37; color: #000; border: none; padding: 6px 15px; font-weight: bold; cursor: pointer; }
+
+/* ФІЛЬТРИ */
+.horizontal-filter-shop { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  padding: 40px 20px; /* Збільшили вертикальні відступи */
+  gap: 25px; /* Більша відстань між кнопками та слайдером */
+}
+.chips-row { display: flex; gap: 8px; }
+.chip-btn { 
+  background: #111; 
+  border: 1px solid #333; 
+  color: #fff; 
+  padding: 8px 20px; /* Збільшили кнопки: було 6px 15px */
+  cursor: pointer; 
+  font-size: 16px; /* Збільшили шрифт: було 12px */
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+.chip-btn.active { border-color: #D4AF37; color: #D4AF37; }
+.slider-row { 
+  color: #D4AF37; /* Зробили текст ціни золотим */
+  font-size: 18px; /* Збільшили шрифт: було 12px */
+  font-weight: bold;
+  display: flex; 
+  flex-direction: column; /* Текст тепер над слайдером для кращого вигляду */
+  gap: 15px; 
+  align-items: center; 
+}
+.slider-row input { 
+  accent-color: #D4AF37; 
+  width: 400px; /* Збільшили ширину повзунка */
+  height: 8px; /* Зробили саму лінію слайдера товстішою */
+  cursor: pointer;
+}
+
+/* СІТКА ТОВАРІВ */
+.book-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+  padding: 50px 10%;
+}
+
+/* КАРТКА (ТВІЙ ДИЗАЙН) */
+/* Основний стан картки */
+.book-card-classic {
+  background: #000;
+  border: 1px solid #1a1a1a;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  
+  /* ЦЕЙ РЯДОК РОБИТЬ АНІМАЦІЮ ПЛАВНОЮ (0.3 секунди) */
+  transition: all 0.3s ease-in-out; 
+  cursor: pointer;
+}
+
+
+
+/* ЕФЕКТ ПІДСВІЧУВАННЯ ПРИ НАВЕДЕННІ */
+.book-card-classic:hover {
+  /* Змінюємо колір рамки на золотий */
+  border-color: #D4AF37; 
+  
+  /* Додаємо легке золотаве сяйво (box-shadow) */
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2); 
+  
+  /* Картка трохи піднімається вгору */
+  transform: translateY(-10px); 
+}
+
+.card-genre {
+  color: #888; /* Світло-сірий, щоб не відволікати від назви */
+  font-size: 11px; /* Маленький розмір */
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  
+  /* Можна додати легку рамку або фон, щоб це виглядало як тег */
+  display: inline-block;
+  border: 1px solid #333;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+
+
+
+.card-genre-tag {
+  display: inline-block;
+  border: 1px solid #333;    /* Золота тонка рамка */
+  color: #888;              /* Золотий колір тексту */
+  padding: 2px 8px;           /* Відступи всередині рамки */
+  font-size: 11px;             /* Розмір шрифту */
+  text-transform: uppercase;   /* Усі літери великі */
+  letter-spacing: 1.5px;         /* Відстань між літерами */
+  border-radius: 2px;          /* Закруглені кути */
+  margin: 10px ;              /* Відступи зверху та знизу */
+}
+
+
+
+
+
+.card-img-area { background: #0e0e0e; height: 200px; margin-bottom: 10px; }
+.card-title { color: #D4AF37; font-size: 15px; text-transform: uppercase; margin-bottom: 5px; }
+.card-author { color: #fff; font-size: 12px; opacity: 0.6; margin-bottom: 10px; }
+.card-price { color: #D4AF37; font-weight: bold; margin-bottom: 10px; }
+.card-buy-btn { background: transparent; border: 1px solid #D4AF37; color: #D4AF37; width: 100%; padding: 8px; font-size: 11px; cursor: pointer; }
+
+.delete-x {
+  /* Absolute дозволяє ігнорувати відступи (padding) і стати в самий кут */
+  position: absolute; 
+  
+  /* Координати від самого краю картки */
+  top: 10px; 
+  right: 10px; 
+  
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  
+  /* Щоб хрестик був точно по центру кружечка */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Щоб він був поверх усього */
+  z-index: 10; 
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.delete-x:hover {
+  background: #cc0000;
+  transform: scale(1.1);
+}
+
+/* АВТОРИЗАЦІЯ */
+.auth-wrapper { height: 70vh; display: flex; align-items: center; justify-content: center; }
+.auth-card-gold { background: #050505; border: 1px solid #D4AF37; padding: 30px; width: 300px; text-align: center; }
+.auth-card-gold input { width: 100%; background: #000; border: 1px solid #222; color: #fff; padding: 10px; margin-bottom: 10px; box-sizing: border-box; }
+.gold-submit { width: 100%; background: #D4AF37; border: none; padding: 10px; font-weight: bold; cursor: pointer; }
+.toggle-auth { color: #D4AF37; font-size: 11px; margin-top: 15px; cursor: pointer; }
+/* =========================================
+   СТОРІНКА КОШИКА (CartPage) - ТЕМНА ТЕМА
+========================================= */
+
+
+.cart-container {
+  padding: 100px 20px;
+  background-color: #1a1a1a; /* Темно-сірий фон сторінки */
+  min-height: 100vh;
+  text-align: center;
+  color: #e0e0e0;
+}
+
+.cart-title {
+  font-family: 'Serif', 'Times New Roman', serif;
+  color: #D4AF37; /* Золотий заголовок */
+  font-size: 32px;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cart-items-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.cart-item-card {
+  background: #2a2a2a; /* Світліший сірий для картки */
+  border: 1px solid #444;
+  border-radius: 12px;
+  display: flex;
+  padding: 20px;
+  width: 100%;
+  max-width: 550px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  position: relative;
+  align-items: center;
+}
+
+.item-img-placeholder {
+  width: 100px;
+  height: 140px;
+  background: #333; /* Темний прямокутник для книги */
+  border-radius: 4px;
+  margin-right: 25px;
+  border: 1px solid #555;
+  flex-shrink: 0;
+}
+
+.item-info {
+  text-align: left;
+  flex-grow: 1;
+}
+
+.item-info h4 { 
+  margin: 0; 
+  font-size: 18px; 
+  color: #fff; 
+}
+
+.item-info p { 
+  margin: 5px 0; 
+  color: #aaa; 
+  font-size: 14px; 
+}
+
+.item-price { 
+  font-weight: bold; 
+  color: #D4AF37 !important; 
+  margin-top: 10px !important;
+  font-size: 16px;
+}
+
+/* Контроль кількості (Кнопки +/-) */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.quantity-control button {
+  background: #333;
+  border: 1px solid #555;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.quantity-control button:hover {
+  border-color: #D4AF37;
+  color: #D4AF37;
+}
+
+.quantity-control input {
+  width: 40px;
+  text-align: center;
+  background: #333;
+  border: 1px solid #555;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 14px;
+  padding: 5px;
+}
+
+/* Хрестик видалення */
+.remove-item {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.remove-item:hover { color: #ff4444; }
+
+/* Підсумок */
+.cart-summary { 
+  margin-top: 40px; 
+  border-top: 1px solid #333; 
+  padding-top: 30px; 
+  max-width: 550px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cart-summary h3 { font-size: 22px; margin-bottom: 20px; color: #fff; }
+
+.proceed-btn {
+  background: #D4AF37;
+  color: #000;
+  border: none;
+  padding: 12px 40px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 25px;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.proceed-btn:hover { 
+  background: #fff; 
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); 
+}
+
+
+
+
+
+
+
+
+/* Фоновий шар, що закриває всю сторінку */
+.checkout-overlay {
+  position: fixed;      /* Фіксуємо відносно екрану */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8); /* Темний напівпрозорий фон */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;        /* Максимальний пріоритет відображення */
+}
+
+/* Картка самого вікна */
+.checkout-card {
+  background: #000;     /* Чорний фон */
+  border: 2px solid #D4AF37; /* Золота рамка */
+  padding: 40px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 650px;     /* Ширина як на фото */
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+/* Сітка для інпутів (2 стовпчики) */
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.checkout-form input, 
+.checkout-form select {
+  background: #c4c4c4;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Кнопки */
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.pay-now-btn {
+  background: #D4AF37;
+  color: #000;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.close-modal-btn {
+  background: transparent;
+  border: 1px solid #D4AF37;
+  color: #D4AF37;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.contact-support-text {
+  color: red;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+
+
+
+
+
+
+
+
+/* --- ORDERS PAGE --- */
+.orders-container {
+  padding: 120px 5%;
+  min-height: 100vh;
+  background: #121212;
+}
+
+.orders-table-wrapper {
+  overflow-x: auto;
+  margin-top: 30px;
+  background: #1a1a1a;
+  border-radius: 10px;
+  border: 1px solid #333;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+  text-align: left;
+}
+
+.orders-table th {
+  background: #000;
+  padding: 15px;
+  border-bottom: 2px solid #D4AF37;
+  color: #D4AF37;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.orders-table td {
+  padding: 15px;
+  border-bottom: 1px solid #2a2a2a;
+  vertical-align: middle;
+}
+
+.location-info {
+  font-size: 12px;
+  color: #888;
+}
+
+.order-item-line {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+/* Статуси */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status-badge.pending { background: #444; color: #fff; }
+.status-badge.confirmed { background: #D4AF37; color: #000; }
+
+/* Кнопки дій */
+.order-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.confirm-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.delete-btn-small {
+  background: #dc3545;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.bold { font-weight: bold; }
+
+
+
+
+/* Напис Sold Out поверх картинки */
+.card-img-area {
+  position: relative; /* Для позиціонування напису */
+  overflow: hidden;
+}
+
+.sold-out-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  background: rgba(255, 0, 0, 0.8);
+  color: white;
+  padding: 5px 20px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  border: 2px solid white;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Сіра кнопка, коли товару немає */
+.card-buy-btn:disabled {
+  background: #444;
+  color: #888;
+  cursor: not-allowed;
+  border-color: #555;
+}
+
+/* Поле редагування кількості для адміна */
+.admin-stock-edit {
+  margin: 10px 0;
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+.admin-stock-edit input {
+  width: 50px;
+  background: #222;
+  /* Виправлено: просто gold або шістнадцятковий код #ffd700 */
+  border: 1px solid gold; 
+  color: white;
+  margin-left: 5px;
+  padding: 2px;
+  outline: none; /* Щоб не було синьої рамки при кліку */
+}
+
+.admin-stock-edit input:focus {
+  border-color: #ffcc00; /* Трохи світліший колір при фокусі */
+
+
+
+
+
+  
+}

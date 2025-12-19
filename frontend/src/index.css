@@ -1,0 +1,16 @@
+
+
+/* Ваш інший код може бути нижче */
+/* src/index.css */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0a0a0a; /* Чорний фон як на макеті */
+  color: #ffffff;
+  font-family: 'serif', 'Segoe UI', serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
